@@ -112,8 +112,10 @@ export interface Messages {
   cancel: string
   saveChanges: string
   themeGroup: string
-  themeOption: Record<ThemePreference, { label: string; tooltip: string }>
+  themeOption: Record<ThemePreference, string>
+  changeTheme: string
   languageGroup: string
+  changeLanguage: string
 }
 
 const en: Messages = {
@@ -147,11 +149,13 @@ const en: Messages = {
   saveChanges: 'Save changes',
   themeGroup: 'Theme',
   themeOption: {
-    light: { label: 'Light', tooltip: 'Light theme' },
-    dark: { label: 'Dark', tooltip: 'Dark theme' },
-    system: { label: 'System', tooltip: 'System theme' },
+    light: 'Light',
+    dark: 'Dark',
+    system: 'System',
   },
+  changeTheme: 'Change theme',
   languageGroup: 'Language',
+  changeLanguage: 'Change language',
 }
 
 const faNumber = (value: number) => formatNumber('fa', value)
@@ -188,11 +192,13 @@ const fa: Messages = {
   saveChanges: 'ذخیره تغییرات',
   themeGroup: 'پوسته',
   themeOption: {
-    light: { label: 'روشن', tooltip: 'پوسته روشن' },
-    dark: { label: 'تاریک', tooltip: 'پوسته تاریک' },
-    system: { label: 'سیستم', tooltip: 'پوسته سیستم' },
+    light: 'روشن',
+    dark: 'تاریک',
+    system: 'سیستم',
   },
+  changeTheme: 'تغییر پوسته',
   languageGroup: 'زبان',
+  changeLanguage: 'تغییر زبان',
 }
 
 export function getMessages(language: Language): Messages {

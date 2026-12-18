@@ -16,9 +16,9 @@ describe('browser boundary', () => {
     for (let path of [
       '/assets/app/ui/button.tsx',
       '/assets/app/ui/digit-input-behavior.ts',
+      '/assets/app/ui/dropdown-menu.tsx',
       '/assets/app/ui/icon.tsx',
       '/assets/app/ui/icons.ts',
-      '/assets/app/ui/picker.tsx',
       '/assets/app/ui/scroll-area-behavior.ts',
       '/assets/app/ui/tooltip.tsx',
       '/assets/app/ui/tooltip-position.ts',
@@ -112,9 +112,9 @@ describe('theme bootstrap', () => {
     let response = await router.fetch(new Request(new URL(routes.home.href(), origin)))
     let html = await response.text()
 
-    for (let label of ['Light theme', 'Dark theme', 'System theme']) {
-      assert.ok(html.includes(`aria-label="${label}"`), `${label} control is missing`)
-    }
+    assert.ok(html.includes('aria-label="Change theme"'), 'theme picker control is missing')
+    assert.ok(html.includes('aria-label="Change language"'), 'language picker control is missing')
+    assert.ok(html.includes('aria-haspopup="menu"'), 'pickers should open a dropdown menu')
 
     assert.ok(html.includes('stroke-width="1.5"'), 'icons should default to stroke width 1.5')
     assert.ok(!html.includes('iconsAndAliases'), 'the Lucide barrel must not reach the browser')
@@ -122,14 +122,13 @@ describe('theme bootstrap', () => {
 })
 
 describe('language bootstrap', () => {
-  it('renders English by default with both language controls', async () => {
+  it('renders English by default with both picker controls', async () => {
     let response = await router.fetch(new Request(new URL(routes.home.href(), origin)))
     let html = await response.text()
 
     assert.match(html, /<html[^>]*lang="en"[^>]*dir="ltr"/)
-    assert.ok(html.includes('aria-label="Language"'), 'language picker group is missing')
-    assert.ok(html.includes('aria-label="English"'), 'English control is missing')
-    assert.ok(html.includes('aria-label="فارسی"'), 'Farsi control is missing')
+    assert.ok(html.includes('aria-label="Change language"'), 'language picker control is missing')
+    assert.ok(html.includes('aria-label="Change theme"'), 'theme picker control is missing')
   })
 
   it('renders Farsi and RTL from the language cookie', async () => {
@@ -139,8 +138,8 @@ describe('language bootstrap', () => {
     let html = await response.text()
 
     assert.match(html, /<html[^>]*lang="fa-IR"[^>]*dir="rtl"/)
-    assert.ok(html.includes('aria-label="زبان"'), 'localized language picker group is missing')
-    assert.ok(html.includes('aria-label="پوسته روشن"'), 'localized theme labels are missing')
+    assert.ok(html.includes('aria-label="تغییر زبان"'), 'localized language picker tooltip is missing')
+    assert.ok(html.includes('aria-label="تغییر پوسته"'), 'localized theme picker tooltip is missing')
     assert.ok(html.includes('کارها'), 'localized page copy is missing')
     assert.ok(html.includes('lang="fa-IR" dir="rtl"'), 'document should be marked as Farsi')
     assert.ok(!html.includes('Your tasks'), 'English copy should not leak into the Farsi page')

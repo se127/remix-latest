@@ -8,8 +8,8 @@ import { ThemePicker } from './public/theme-picker.tsx'
 export function HeaderActions(handle: Handle<{ language: Language }>) {
   return () => (
     <div mix={actionsStyle}>
-      <ThemePicker language={handle.props.language} />
       <LanguagePicker language={handle.props.language} />
+      <ThemePicker language={handle.props.language} />
     </div>
   )
 }

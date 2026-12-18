@@ -1,5 +1,5 @@
 import type { Handle } from 'remix/component'
-import { clientEntry, on } from 'remix/component'
+import { clientEntry } from 'remix/component'
 import type { IconNode } from 'lucide'
 
 import { getMessages, type Language } from '../../i18n.ts'
@@ -10,10 +10,8 @@ import {
   type ThemePreference,
 } from '../../theme.ts'
 import { resolvedThemePreference, runThemeTransition } from '../../theme-transition.ts'
-import { Icon } from '../../ui/icon.tsx'
+import { DropdownMenu, type DropdownMenuItem } from '../../ui/dropdown-menu.tsx'
 import { Monitor, Moon, Sun } from '../../ui/icons.ts'
-import { pickerGroupStyle, pickerOptionStyle } from '../../ui/picker.tsx'
-import { Tooltip } from '../../ui/tooltip.tsx'
 
 const icons: Record<ThemePreference, IconNode> = {
   light: Sun,
@@ -35,41 +33,37 @@ export const ThemePicker = clientEntry(
     })
 
     return () => {
-      let { themeOption, themeGroup } = getMessages(handle.props.language)
+      let { themeOption, themeGroup, changeTheme } = getMessages(handle.props.language)
+
+      let items: DropdownMenuItem[] = (Object.keys(icons) as ThemePreference[]).map((value) => ({
+        value,
+        label: themeOption[value],
+        icon: icons[value],
+      }))
 
       return (
-        <div role="group" aria-label={themeGroup} mix={pickerGroupStyle}>
-          {(Object.keys(icons) as ThemePreference[]).map((value) => (
-            <Tooltip key={value} label={themeOption[value].tooltip}>
-              <button
-                type="button"
-                aria-label={themeOption[value].tooltip}
-                aria-pressed={preference === value}
-                mix={[
-                  on('click', (event) => {
-                    let previous = preference
-                    let next = value
-                    preference = next
+        <DropdownMenu
+          label={themeGroup}
+          tooltip={changeTheme}
+          value={preference}
+          items={items}
+          onSelect={(value, origin) => {
+            let previous = preference
+            let next = value as ThemePreference
+            preference = next
 
-                    let apply = async () => {
-                      setThemePreference(next)
-                      await handle.update()
-                    }
+            let apply = async () => {
+              setThemePreference(next)
+              await handle.update()
+            }
 
-                    if (resolvedThemePreference(previous) === resolvedThemePreference(next)) {
-                      void apply()
-                      return
-                    }
-                    runThemeTransition(event.currentTarget, apply)
-                  }),
-                  pickerOptionStyle,
-                ]}
-              >
-                <Icon icon={icons[value]} />
-              </button>
-            </Tooltip>
-          ))}
-        </div>
+            if (resolvedThemePreference(previous) === resolvedThemePreference(next)) {
+              void apply()
+              return
+            }
+            runThemeTransition(origin, apply)
+          }}
+        />
       )
     }
   },

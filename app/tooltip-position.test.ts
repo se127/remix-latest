@@ -17,7 +17,6 @@ describe('tooltip positioning', () => {
     assert.equal(result.side, 'top')
     assert.equal(result.left, 186)
     assert.equal(result.top, 70)
-    assert.equal(result.arrowLeft, 30)
   })
 
   it('flips below when the trigger is near the top edge', () => {
@@ -29,7 +28,6 @@ describe('tooltip positioning', () => {
 
     assert.equal(result.side, 'bottom')
     assert.equal(result.top, 42)
-    assert.equal(result.arrowLeft, 30)
   })
 
   it('shifts left inside the viewport near the right edge', () => {
@@ -41,7 +39,6 @@ describe('tooltip positioning', () => {
 
     assert.equal(result.left, 332)
     assert.equal(result.top, 70)
-    assert.equal(result.arrowLeft, 44)
   })
 
   it('shifts right inside the viewport near the left edge', () => {
@@ -52,7 +49,14 @@ describe('tooltip positioning', () => {
     )
 
     assert.equal(result.left, 8)
-    assert.equal(result.arrowLeft, 8)
+  })
+
+  it('centers above a zero-size cursor point', () => {
+    let result = computeTooltipPosition({ top: 100, left: 100, width: 0, height: 0 }, tooltip, viewport)
+
+    assert.equal(result.side, 'top')
+    assert.equal(result.left, 70)
+    assert.equal(result.top, 70)
   })
 
   it('picks the side with more space when neither side fits', () => {

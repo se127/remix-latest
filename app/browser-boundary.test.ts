@@ -140,7 +140,7 @@ describe('language bootstrap', () => {
 
     assert.match(html, /<html[^>]*lang="fa-IR"[^>]*dir="rtl"/)
     assert.ok(html.includes('aria-label="زبان"'), 'localized language picker group is missing')
-    assert.ok(html.includes('aria-label="تم روشن"'), 'localized theme labels are missing')
+    assert.ok(html.includes('aria-label="پوسته روشن"'), 'localized theme labels are missing')
     assert.ok(html.includes('کارها'), 'localized page copy is missing')
     assert.ok(html.includes('lang="fa-IR" dir="rtl"'), 'document should be marked as Farsi')
     assert.ok(!html.includes('Your tasks'), 'English copy should not leak into the Farsi page')

@@ -36,24 +36,29 @@ export function TodoItem(handle: Handle<{ todo: Todo; language: Language }>) {
           </button>
         </form>
 
-        <label
-          htmlFor={checkboxId}
-          mix={css({
-            flex: 1,
-            minWidth: 0,
-            overflowWrap: 'anywhere',
-            fontSize: '14px',
-            fontWeight: 500,
-            lineHeight: '20px',
-            /* Centers a single line against the 32px icon buttons; wrapped text still starts at the top. */
-            marginTop: '6px',
-            cursor: 'pointer',
-            textDecoration: todo.completed ? 'line-through' : 'none',
-            color: todo.completed ? 'var(--muted-foreground)' : 'var(--foreground)',
-          })}
+        <Tooltip
+          label={todo.completed ? messages.markActiveTooltip : messages.markCompleteTooltip}
+          anchor="cursor"
+          style={{ minWidth: 0 }}
         >
-          {title}
-        </label>
+          <label
+            htmlFor={checkboxId}
+            mix={css({
+              minWidth: 0,
+              overflowWrap: 'anywhere',
+              fontSize: '14px',
+              fontWeight: 500,
+              lineHeight: '20px',
+              /* Centers a single line against the 32px icon buttons; wrapped text still starts at the top. */
+              marginTop: '6px',
+              cursor: 'pointer',
+              textDecoration: todo.completed ? 'line-through' : 'none',
+              color: todo.completed ? 'var(--muted-foreground)' : 'var(--foreground)',
+            })}
+          >
+            {title}
+          </label>
+        </Tooltip>
 
         <div mix={actionsStyle}>
           <Tooltip label={messages.edit}>
@@ -99,6 +104,7 @@ const actionsStyle = css({
   alignSelf: 'center',
   gap: '6px',
   flexShrink: 0,
+  marginInlineStart: 'auto',
 })
 
 const checkboxStyle = css({

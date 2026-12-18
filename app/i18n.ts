@@ -99,6 +99,8 @@ export interface Messages {
   emptyDescription: string
   markActive: (title: string) => string
   markComplete: (title: string) => string
+  markActiveTooltip: string
+  markCompleteTooltip: string
   edit: string
   delete: string
   todoNotFound: string
@@ -131,6 +133,8 @@ const en: Messages = {
   emptyDescription: 'Add your first task above to get started.',
   markActive: (title) => `Mark ${title} as active`,
   markComplete: (title) => `Mark ${title} as complete`,
+  markActiveTooltip: 'Mark as active',
+  markCompleteTooltip: 'Mark as complete',
   edit: 'Edit',
   delete: 'Delete',
   todoNotFound: 'Todo not found',
@@ -170,6 +174,8 @@ const fa: Messages = {
   emptyDescription: 'برای شروع، اولین کار خود را در بالا اضافه کنید.',
   markActive: (title) => `علامت گذاری «${title}» به عنوان انجام نشده`,
   markComplete: (title) => `علامت گذاری «${title}» به عنوان انجام شده`,
+  markActiveTooltip: 'علامت گذاری به عنوان انجام نشده',
+  markCompleteTooltip: 'علامت گذاری به عنوان انجام شده',
   edit: 'ویرایش',
   delete: 'حذف',
   todoNotFound: 'کار مورد نظر پیدا نشد',
@@ -180,11 +186,11 @@ const fa: Messages = {
   fieldTitle: 'عنوان',
   cancel: 'انصراف',
   saveChanges: 'ذخیره تغییرات',
-  themeGroup: 'تم',
+  themeGroup: 'پوسته',
   themeOption: {
-    light: { label: 'روشن', tooltip: 'تم روشن' },
-    dark: { label: 'تاریک', tooltip: 'تم تاریک' },
-    system: { label: 'سیستم', tooltip: 'تم سیستم' },
+    light: { label: 'روشن', tooltip: 'پوسته روشن' },
+    dark: { label: 'تاریک', tooltip: 'پوسته تاریک' },
+    system: { label: 'سیستم', tooltip: 'پوسته سیستم' },
   },
   languageGroup: 'زبان',
 }

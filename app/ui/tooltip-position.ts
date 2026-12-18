@@ -8,14 +8,12 @@ export interface TooltipRect {
 export interface TooltipPositionOptions {
   gap?: number
   padding?: number
-  arrowPadding?: number
 }
 
 export interface TooltipPosition {
   left: number
   top: number
   side: 'top' | 'bottom'
-  arrowLeft: number
 }
 
 export const TOOLTIP_OPEN_DELAY = 700
@@ -36,7 +34,7 @@ export function computeTooltipPosition(
   trigger: TooltipRect,
   tooltip: { width: number; height: number },
   viewport: { width: number; height: number },
-  { gap = 6, padding = 8, arrowPadding = 8 }: TooltipPositionOptions = {},
+  { gap = 6, padding = 8 }: TooltipPositionOptions = {},
 ): TooltipPosition {
   let side: 'top' | 'bottom' = 'top'
   let top = trigger.top - tooltip.height - gap
@@ -57,11 +55,7 @@ export function computeTooltipPosition(
   let left = trigger.left + trigger.width / 2 - tooltip.width / 2
   left = Math.max(padding, Math.min(left, viewport.width - padding - tooltip.width))
 
-  let triggerCenter = trigger.left + trigger.width / 2
-  let maxArrowLeft = Math.max(arrowPadding, tooltip.width - arrowPadding)
-  let arrowLeft = Math.max(arrowPadding, Math.min(triggerCenter - left, maxArrowLeft))
-
-  return { left, top, side, arrowLeft }
+  return { left, top, side }
 }
 
 let initialized = false
@@ -83,6 +77,10 @@ export function initTooltips(): void {
   let touchPressTimer: ReturnType<typeof setTimeout> | undefined
   let suppressClickRoot: HTMLElement | null = null
   let lastTouchAt = -Infinity
+
+  let pointerX = 0
+  let pointerY = 0
+  let hasPointer = false
 
   function findRoot(target: EventTarget | null): HTMLElement | null {
     return target instanceof Element ? target.closest<HTMLElement>('[data-tooltip]') : null
@@ -122,8 +120,12 @@ export function initTooltips(): void {
 
   function placeTooltip(root: HTMLElement, tooltip: HTMLElement): void {
     let rect = root.getBoundingClientRect()
+    let anchor =
+      root.dataset.tooltipCursor === 'true' && hasPointer
+        ? { top: pointerY, left: pointerX, width: 0, height: 0 }
+        : { top: rect.top, left: rect.left, width: rect.width, height: rect.height }
     let coords = computeTooltipPosition(
-      { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+      anchor,
       { width: tooltip.offsetWidth, height: tooltip.offsetHeight },
       { width: window.innerWidth, height: window.innerHeight },
     )
@@ -132,12 +134,6 @@ export function initTooltips(): void {
     tooltip.style.left = `${coords.left}px`
     tooltip.style.top = `${coords.top}px`
     tooltip.dataset.side = coords.side
-
-    let arrow = tooltip.querySelector<HTMLElement>('[data-tooltip-arrow]')
-    if (arrow) {
-      arrow.dataset.side = coords.side
-      arrow.style.left = `${coords.arrowLeft}px`
-    }
   }
 
   function linkTooltip(root: HTMLElement, tooltip: HTMLElement): void {
@@ -207,6 +203,9 @@ export function initTooltips(): void {
 
   document.addEventListener('pointerover', (event) => {
     if (event.pointerType === 'touch') return
+    pointerX = event.clientX
+    pointerY = event.clientY
+    hasPointer = true
     let root = findRoot(event.target)
     if (!root || findRoot(event.relatedTarget) === root) return
     show(root, false)
@@ -232,6 +231,9 @@ export function initTooltips(): void {
     if (activeRoot) close()
     if (!root) return
 
+    pointerX = event.clientX
+    pointerY = event.clientY
+    hasPointer = true
     touchPressRoot = root
     touchPressStartX = event.clientX
     touchPressStartY = event.clientY
@@ -246,6 +248,10 @@ export function initTooltips(): void {
   })
 
   document.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX
+    pointerY = event.clientY
+    hasPointer = true
+    if (activeRoot?.dataset.tooltipCursor === 'true') reposition()
     if (!touchPressRoot || event.pointerType !== 'touch') return
     if (isTouchPressMove(touchPressStartX, touchPressStartY, event.clientX, event.clientY)) {
       cancelTouchPress()

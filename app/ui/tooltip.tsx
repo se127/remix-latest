@@ -4,19 +4,25 @@ import { css } from 'remix/component'
 interface TooltipProps {
   label: string
   lang?: string
+  style?: Record<string, string | number>
+  anchor?: 'element' | 'cursor'
   children?: RemixNode
 }
 
 export function Tooltip(handle: Handle<TooltipProps>) {
   return () => {
-    let { label, lang, children } = handle.props
+    let { label, lang, style, anchor = 'element', children } = handle.props
 
     return (
-      <span data-tooltip="true" mix={rootStyle}>
+      <span
+        data-tooltip="true"
+        data-tooltip-cursor={anchor === 'cursor' ? 'true' : undefined}
+        style={style}
+        mix={rootStyle}
+      >
         {children}
         <span role="tooltip" lang={lang} mix={contentStyle}>
           {label}
-          <span data-tooltip-arrow="true" mix={arrowStyle} />
         </span>
       </span>
     )
@@ -47,14 +53,4 @@ const contentStyle = css({
   transition: 'opacity 150ms',
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
   '&[data-open="true"]': { opacity: 1, visibility: 'visible' },
-})
-
-const arrowStyle = css({
-  position: 'absolute',
-  width: '8px',
-  height: '8px',
-  backgroundColor: 'var(--primary)',
-  transform: 'translateX(-50%) rotate(45deg)',
-  '&[data-side="top"]': { bottom: '-4px' },
-  '&[data-side="bottom"]': { top: '-4px' },
 })

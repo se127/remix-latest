@@ -10,7 +10,7 @@ const port = process.env.PORT ? Number.parseInt(process.env.PORT, 10) : 44100
 const hmrProxyPort = process.env.HMR_PROXY_PORT
   ? Number.parseInt(process.env.HMR_PROXY_PORT, 10)
   : null
-const isHmr = process.env.REMIX_NODE_HMR === '1'
+const isHmr = process.env.REMIX_BUN_HMR === '1'
 
 const server = await serve({
   port,
@@ -19,8 +19,8 @@ const server = await serve({
 })
 
 if (isHmr) {
-  let nodeHmr = await import('remix/node-hmr/runtime')
-  nodeHmr.emitServerReady()
+  let bunHmr = await import('remix/bun-hmr/runtime')
+  bunHmr.emitServerReady()
 }
 
 console.log(`Server listening on http://127.0.0.1:${hmrProxyPort ?? server.port}`)

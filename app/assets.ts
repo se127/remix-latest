@@ -7,7 +7,7 @@ const rootDir = process.cwd()
 const nodeEnv = process.env.NODE_ENV ?? 'development'
 const isDevelopment = nodeEnv === 'development'
 const isProduction = nodeEnv === 'production'
-const isHmr = Boolean(isDevelopment && process.env.REMIX_NODE_HMR)
+const isHmr = Boolean(isDevelopment && process.env.REMIX_BUN_HMR)
 
 export const assets = createAssetServer({
   basePath: '/assets',
@@ -36,7 +36,7 @@ export const assets = createAssetServer({
   watch: isDevelopment,
   hmr: isHmr
     ? {
-        channel: async () => (await import('remix/node-hmr/runtime')).createBrowserHmrChannel(),
+        channel: async () => (await import('remix/bun-hmr/runtime')).createBrowserHmrChannel(),
         moduleImporter: 'remix/multiple-import-maps-polyfill',
       }
     : undefined,

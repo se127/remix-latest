@@ -1,5 +1,5 @@
 import { createFetchProxy } from 'remix/fetch-proxy'
-import { createHmrReadyFetch, run } from 'remix/node-hmr'
+import { createHmrReadyFetch, run } from 'remix/bun-hmr'
 import { serve } from 'remix/node-fetch-server'
 import type { FetchServer } from 'remix/node-fetch-server'
 
@@ -51,7 +51,7 @@ try {
         PORT: String(appPort),
         HMR_PROXY_PORT: String(hmrProxyServer.port),
       },
-      nodeArgs: ['--import', 'remix/node-tsx', '--import', 'remix/component-hmr/node'],
+      transforms: ['remix/component-hmr/bun-hmr'],
       browserHmrChannel: {
         mode: 'fetch',
         pathname: '/hmr',
